@@ -1,0 +1,435 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hướng Dẫn Chạy Facebook Ads từ A-Z</title>
+<style>
+  :root{
+    --fb:#1877f2; --fb-dark:#0a4dcb; --ink:#1c1e21; --muted:#65676b;
+    --bg:#f0f2f5; --card:#ffffff; --line:#dadde1; --accent:#42b72a;
+    --warn:#f7b928; --danger:#e41e3f; --soft:#e7f0ff;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.65;
+  }
+  .wrap{max-width:880px; margin:0 auto; background:var(--card); box-shadow:0 0 40px rgba(0,0,0,.08)}
+  /* HERO */
+  .hero{
+    background:linear-gradient(135deg,#1877f2 0%,#0a4dcb 60%,#7b2ff7 100%);
+    color:#fff; padding:48px 40px; position:relative; overflow:hidden;
+  }
+  .hero h1{margin:0 0 8px; font-size:34px; line-height:1.2}
+  .hero p{margin:0; opacity:.92; font-size:16px}
+  .hero .badge{display:inline-block; background:rgba(255,255,255,.18); padding:5px 12px;
+    border-radius:20px; font-size:13px; margin-bottom:18px; backdrop-filter:blur(4px)}
+  .hero svg{position:absolute; right:-10px; bottom:-20px; opacity:.22; width:240px}
+  /* CONTENT */
+  .content{padding:32px 40px 60px}
+  h2{font-size:24px; margin:46px 0 14px; padding-bottom:8px; border-bottom:3px solid var(--fb);
+     display:flex; align-items:center; gap:10px}
+  h2 .num{background:var(--fb); color:#fff; width:34px; height:34px; border-radius:9px;
+     display:inline-flex; align-items:center; justify-content:center; font-size:16px; flex:0 0 auto}
+  h3{font-size:18px; margin:26px 0 10px; color:var(--fb-dark)}
+  p,li{font-size:15.5px}
+  a{color:var(--fb)}
+  code{background:#eef1f5; padding:2px 6px; border-radius:5px; font-size:13.5px; color:#c7254e}
+  /* figure */
+  figure{margin:22px 0; text-align:center}
+  figure svg{max-width:100%; height:auto; background:#fff; border:1px solid var(--line);
+     border-radius:14px; padding:14px}
+  figcaption{font-size:13px; color:var(--muted); margin-top:8px; font-style:italic}
+  /* tables */
+  table{width:100%; border-collapse:collapse; margin:18px 0; font-size:14.5px}
+  th,td{border:1px solid var(--line); padding:9px 12px; text-align:left; vertical-align:top}
+  th{background:var(--soft); color:var(--fb-dark)}
+  tr:nth-child(even) td{background:#fafbfc}
+  /* callouts */
+  .note{padding:14px 16px 14px 18px; border-radius:10px; margin:18px 0; font-size:14.5px}
+  .note.tip{background:#eaf7e9; border-left:5px solid var(--accent)}
+  .note.warn{background:#fff7e0; border-left:5px solid var(--warn)}
+  .note.danger{background:#fdeaee; border-left:5px solid var(--danger)}
+  .note b{display:block; margin-bottom:3px}
+  /* TOC */
+  .toc{background:var(--soft); border-radius:14px; padding:20px 26px; margin:8px 0 10px}
+  .toc h3{margin:0 0 10px; color:var(--fb-dark)}
+  .toc ol{columns:2; gap:30px; margin:0; padding-left:20px}
+  .toc a{text-decoration:none}
+  .toc a:hover{text-decoration:underline}
+  /* pills */
+  .pills{display:flex; flex-wrap:wrap; gap:8px; margin:14px 0}
+  .pill{background:var(--soft); color:var(--fb-dark); padding:5px 12px; border-radius:20px;
+    font-size:13px; font-weight:600}
+  /* checklist */
+  .check li{list-style:none; margin:6px 0; position:relative; padding-left:30px}
+  .check li:before{content:"✓"; position:absolute; left:0; top:0; width:20px; height:20px;
+    background:var(--accent); color:#fff; border-radius:5px; font-size:13px;
+    display:flex; align-items:center; justify-content:center}
+  ul.check{padding-left:0}
+  /* core principles */
+  .core{background:linear-gradient(135deg,#1877f2,#7b2ff7); color:#fff; border-radius:16px;
+    padding:24px 28px; margin:30px 0 10px}
+  .core h3{color:#fff; margin-top:0}
+  .core ol{padding-left:22px}
+  .core li{margin:8px 0; font-size:15.5px}
+  footer{padding:24px 40px 40px; color:var(--muted); font-size:13px; text-align:center;
+    border-top:1px solid var(--line)}
+  @media(max-width:640px){
+    .content,.hero{padding-left:22px; padding-right:22px}
+    .toc ol{columns:1}
+  }
+  @media print{ body{background:#fff} .wrap{box-shadow:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <span class="badge">📘 Tài liệu nội bộ · Cập nhật 2026</span>
+  <h1>Hướng Dẫn Chạy Facebook Ads từ A → Z</h1>
+  <p>Quy trình chuẩn hóa từ chuẩn bị tài khoản đến tối ưu &amp; scale — dùng được cho người mới lẫn team marketing.</p>
+  <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="100" cy="100" r="95" fill="#fff"/>
+    <path d="M120 60h-15c-10 0-16 6-16 17v12H75v20h14v50h22v-50h17l3-20h-20v-9c0-4 2-6 7-6h13z" fill="#1877f2"/>
+  </svg>
+</header>
+
+<div class="content">
+
+<!-- TOC -->
+<div class="toc">
+  <h3>Mục lục</h3>
+  <ol>
+    <li><a href="#s1">Tổng quan hệ sinh thái Meta</a></li>
+    <li><a href="#s2">Chuẩn bị trước khi chạy</a></li>
+    <li><a href="#s3">Business Manager &amp; Ad Account</a></li>
+    <li><a href="#s4">Cấu trúc chiến dịch</a></li>
+    <li><a href="#s5">Chọn mục tiêu (Objective)</a></li>
+    <li><a href="#s6">Ngân sách &amp; Đấu giá</a></li>
+    <li><a href="#s7">Creative – Nội dung quảng cáo</a></li>
+    <li><a href="#s8">Quy trình launch chiến dịch</a></li>
+    <li><a href="#s9">Xử lý sự cố</a></li>
+  </ol>
+</div>
+
+<!-- ====== 1 ====== -->
+<h2 id="s1"><span class="num">1</span> Tổng quan hệ sinh thái Meta Ads</h2>
+<p>Facebook Ads (nay là <b>Meta Ads</b>) phân phối quảng cáo trên 4 nền tảng: <b>Facebook, Instagram, Messenger</b> và <b>Audience Network</b>.</p>
+
+<figure>
+<svg viewBox="0 0 760 230" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial">
+  <rect x="300" y="20" width="160" height="56" rx="12" fill="#1877f2"/>
+  <text x="380" y="46" fill="#fff" font-size="15" text-anchor="middle" font-weight="700">Meta Ads</text>
+  <text x="380" y="64" fill="#cfe0ff" font-size="11" text-anchor="middle">Đấu giá + Machine Learning</text>
+  <!-- lines -->
+  <g stroke="#b9c3d6" stroke-width="2" fill="none">
+    <path d="M340 76 L120 150"/><path d="M365 76 L300 150"/>
+    <path d="M395 76 L460 150"/><path d="M420 76 L640 150"/>
+  </g>
+  <g font-size="13" text-anchor="middle">
+    <rect x="55" y="150" width="130" height="50" rx="10" fill="#e7f0ff" stroke="#1877f2"/>
+    <text x="120" y="180" fill="#0a4dcb" font-weight="600">Facebook</text>
+    <rect x="235" y="150" width="130" height="50" rx="10" fill="#fce7f3" stroke="#e1306c"/>
+    <text x="300" y="180" fill="#c1276b" font-weight="600">Instagram</text>
+    <rect x="395" y="150" width="130" height="50" rx="10" fill="#e7f5ff" stroke="#00b2ff"/>
+    <text x="460" y="180" fill="#0089c2" font-weight="600">Messenger</text>
+    <rect x="575" y="150" width="130" height="50" rx="10" fill="#eef0f3" stroke="#65676b"/>
+    <text x="640" y="177" fill="#444" font-weight="600">Audience</text>
+    <text x="640" y="192" fill="#444" font-weight="600">Network</text>
+  </g>
+</svg>
+<figcaption>Hình 1 — Bạn khai báo mục tiêu, thuật toán tự tìm người phù hợp với chi phí thấp nhất.</figcaption>
+</figure>
+
+<div class="note tip"><b>💡 Cốt lõi cần hiểu</b>
+Bạn không "mua vị trí" — bạn nói cho Meta biết <b>mục tiêu</b> và <b>ai bạn muốn tiếp cận</b>, thuật toán tự tối ưu. Vì vậy <b>dữ liệu (Pixel/CAPI) và creative</b> quan trọng hơn việc target chi tiết.</div>
+
+<!-- ====== 2 ====== -->
+<h2 id="s2"><span class="num">2</span> Chuẩn bị trước khi chạy</h2>
+<h3>Tài sản cần có</h3>
+<table>
+<tr><th>Tài sản</th><th>Bắt buộc</th><th>Ghi chú</th></tr>
+<tr><td>Fanpage</td><td>✅</td><td>Avatar/cover, thông tin đầy đủ</td></tr>
+<tr><td>Tài khoản cá nhân (admin)</td><td>✅</td><td>Nick chính chủ, đã xác minh, lịch sử lâu</td></tr>
+<tr><td>Business Manager (BM)</td><td>✅</td><td>Quản lý tập trung page, ad account, pixel</td></tr>
+<tr><td>Tài khoản quảng cáo</td><td>✅</td><td>Tạo trong BM</td></tr>
+<tr><td>Thẻ thanh toán</td><td>✅</td><td>Visa/Master/ghi nợ quốc tế</td></tr>
+<tr><td>Website / Landing page</td><td>⚠️</td><td>Cần nếu chạy chuyển đổi</td></tr>
+<tr><td>Pixel + Conversions API</td><td>⚠️</td><td>Bắt buộc nếu bán hàng qua web</td></tr>
+</table>
+
+<h3>5 câu hỏi tự trả lời trước khi đốt tiền</h3>
+<div class="pills">
+  <span class="pill">1 · Mục tiêu kinh doanh?</span>
+  <span class="pill">2 · Khách hàng là ai?</span>
+  <span class="pill">3 · USP?</span>
+  <span class="pill">4 · Offer hấp dẫn?</span>
+  <span class="pill">5 · Ngân sách &amp; KPI?</span>
+</div>
+<div class="note warn"><b>⚠️ Ghi nhớ</b> 80% thất bại đến từ offer/sản phẩm/creative yếu — KHÔNG phải do "target sai".</div>
+
+<!-- ====== 3 ====== -->
+<h2 id="s3"><span class="num">3</span> Thiết lập Business Manager &amp; Ad Account</h2>
+<ol>
+  <li>Truy cập <code>business.facebook.com</code> → tạo Business Manager.</li>
+  <li><b>Add Page</b>: Business Settings → Accounts → Pages.</li>
+  <li><b>Tạo Ad Account</b>: chọn múi giờ <b>GMT+7</b>, tiền tệ <b>VND/USD</b>.</li>
+  <li><b>Thêm thanh toán</b>: Billing → Payment Settings.</li>
+  <li><b>Phân quyền</b>: Add People → Admin/Employee.</li>
+  <li><b>Bảo mật</b>: bật 2FA cho mọi admin.</li>
+</ol>
+<div class="note danger"><b>⛔ Lưu ý vĩnh viễn</b> Múi giờ &amp; tiền tệ <b>không đổi được</b> sau khi tạo Ad Account → chọn đúng ngay từ đầu.</div>
+
+<!-- ====== 5 ====== -->
+<h2 id="s4"><span class="num">4</span> Cấu trúc chiến dịch</h2>
+<figure>
+<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial">
+  <!-- campaign -->
+  <rect x="280" y="15" width="200" height="55" rx="12" fill="#1877f2"/>
+  <text x="380" y="40" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">CAMPAIGN</text>
+  <text x="380" y="58" text-anchor="middle" fill="#cfe0ff" font-size="11">Mục tiêu · Ngân sách CBO</text>
+  <!-- adsets -->
+  <g>
+    <rect x="60" y="120" width="200" height="55" rx="11" fill="#e7f0ff" stroke="#1877f2"/>
+    <text x="160" y="143" text-anchor="middle" fill="#0a4dcb" font-size="14" font-weight="700">AD SET A</text>
+    <text x="160" y="161" text-anchor="middle" fill="#65676b" font-size="11">Đối tượng · Budget · Placement</text>
+    <rect x="500" y="120" width="200" height="55" rx="11" fill="#e7f0ff" stroke="#1877f2"/>
+    <text x="600" y="143" text-anchor="middle" fill="#0a4dcb" font-size="14" font-weight="700">AD SET B</text>
+    <text x="600" y="161" text-anchor="middle" fill="#65676b" font-size="11">Đối tượng khác</text>
+  </g>
+  <!-- ads -->
+  <g font-size="12" text-anchor="middle">
+    <rect x="40" y="225" width="105" height="48" rx="9" fill="#eaf7e9" stroke="#42b72a"/>
+    <text x="92" y="253" fill="#2b7a1f" font-weight="600">AD 1</text>
+    <rect x="160" y="225" width="105" height="48" rx="9" fill="#eaf7e9" stroke="#42b72a"/>
+    <text x="212" y="253" fill="#2b7a1f" font-weight="600">AD 2</text>
+    <rect x="495" y="225" width="105" height="48" rx="9" fill="#eaf7e9" stroke="#42b72a"/>
+    <text x="547" y="253" fill="#2b7a1f" font-weight="600">AD 1</text>
+    <rect x="615" y="225" width="105" height="48" rx="9" fill="#eaf7e9" stroke="#42b72a"/>
+    <text x="667" y="253" fill="#2b7a1f" font-weight="600">AD 2</text>
+  </g>
+  <g stroke="#b9c3d6" stroke-width="2" fill="none">
+    <path d="M340 70 L160 120"/><path d="M420 70 L600 120"/>
+    <path d="M120 175 L92 225"/><path d="M200 175 L212 225"/>
+    <path d="M560 175 L547 225"/><path d="M640 175 L667 225"/>
+  </g>
+</svg>
+<figcaption>Hình 2 — 3 tầng: Campaign (mục tiêu) → Ad Set (target/budget) → Ad (mẫu khách thấy).</figcaption>
+</figure>
+<table>
+<tr><th>Tầng</th><th>Quyết định gì</th></tr>
+<tr><td><b>Campaign</b></td><td>Mục tiêu, loại đấu giá, ngân sách CBO (nếu dùng)</td></tr>
+<tr><td><b>Ad Set</b></td><td>AI tối ưu cho hành động nào, target ai, đặt ở đâu, bao nhiêu tiền</td></tr>
+<tr><td><b>Ad</b></td><td>Người dùng nhìn thấy gì (hình/video/copy/CTA)</td></tr>
+</table>
+
+<!-- ====== 6 ====== -->
+<h2 id="s5"><span class="num">5</span> Chọn mục tiêu (Objective)</h2>
+<table>
+<tr><th>Objective</th><th>Khi nào dùng</th><th>Tối ưu cho</th></tr>
+<tr><td>Awareness</td><td>Phủ thương hiệu, sản phẩm mới</td><td>Reach</td></tr>
+<tr><td>Traffic</td><td>Kéo người vào web/app/Messenger</td><td>Click / LP view</td></tr>
+<tr><td>Engagement</td><td>Tăng tương tác, tin nhắn, video view</td><td>Message / view</td></tr>
+<tr><td>Leads</td><td>Thu form/lead</td><td>Lead</td></tr>
+<tr><td>App Promotion</td><td>Cài đặt &amp; hành vi trong app</td><td>Install</td></tr>
+<tr><td><b>Sales</b></td><td>Bán hàng (ecom, conversions)</td><td>Purchase / ROAS</td></tr>
+</table>
+<div class="note tip"><b>🎯 Quy tắc vàng</b> Chọn objective = đúng kết quả bạn muốn. Muốn đơn hàng → chọn <b>Sales/Conversions</b>, KHÔNG chọn Engagement cho "rẻ".</div>
+
+<!-- ====== 8 ====== -->
+<h2 id="s6"><span class="num">6</span> Ngân sách &amp; Đấu giá</h2>
+<table>
+<tr><th></th><th>ABO (Ad Set Budget)</th><th>CBO / Advantage+ Budget</th></tr>
+<tr><td>Đặt ngân sách ở</td><td>Từng ad set</td><td>Cấp campaign</td></tr>
+<tr><td>Ưu điểm</td><td>Kiểm soát chặt</td><td>Meta tự chia cho ad set tốt</td></tr>
+<tr><td>Hợp để</td><td><b>Test</b></td><td><b>Scale</b></td></tr>
+</table>
+<ul>
+  <li>Ngân sách/ad set ≥ <b>2–3× CPA mục tiêu</b>/ngày.</li>
+  <li>Cần ~<b>50 sự kiện chuyển đổi/ad set/tuần</b> để thoát learning phase.</li>
+  <li>Người mới: bắt đầu <b>200k–500k VND/ngày/ad set</b>, test 3–5 ngày.</li>
+</ul>
+<div class="note warn"><b>⚠️ Đừng đụng liên tục</b> Mỗi thay đổi lớn (ngân sách &gt;20%, target, creative) sẽ <b>reset learning phase</b>.</div>
+
+<!-- ====== 9 ====== -->
+<h2 id="s7"><span class="num">7</span> Creative – Nội dung quảng cáo</h2>
+<p>Creative quyết định <b>60–70%</b> hiệu quả. Thuật toán giỏi đến đâu cũng không cứu được mẫu dở.</p>
+<ul>
+  <li>Định dạng ưu tiên: <b>Video/Reels dọc 9:16</b> &gt; Carousel &gt; Single Image.</li>
+  <li>Có <b>bằng chứng xã hội</b>: review, UGC, số lượng đã bán.</li>
+  <li>Test <b>nhiều góc nội dung (angle)</b>, không chỉ đổi màu nút.</li>
+  <li>Bật <b>Advantage+ Creative</b> để Meta tự tối ưu biến thể.</li>
+</ul>
+
+<h3>Tỷ lệ khung hình (ratio) &amp; kích thước chuẩn</h3>
+<table>
+<tr><th>Placement</th><th>Ratio</th><th>Kích thước</th><th>Ghi chú</th></tr>
+<tr><td>Feed FB/IG (ảnh)</td><td><b>1:1</b> hoặc <b>4:5</b></td><td>1080×1080 / 1080×1350</td><td>4:5 chiếm nhiều màn hình mobile hơn</td></tr>
+<tr><td>Feed (video)</td><td><b>4:5</b></td><td>1080×1350</td><td>1:1 cũng chấp nhận được</td></tr>
+<tr><td><b>Stories / Reels</b></td><td><b>9:16</b></td><td>1080×1920</td><td>Dọc full màn hình — hiệu quả nhất hiện nay</td></tr>
+<tr><td>Carousel</td><td>1:1</td><td>1080×1080</td><td>Mọi thẻ phải cùng ratio</td></tr>
+<tr><td>In-stream video</td><td>16:9</td><td>1920×1080</td><td>Video ngang</td></tr>
+<tr><td>Right column (desktop)</td><td>1.91:1</td><td>1200×628</td><td>Ít quan trọng</td></tr>
+</table>
+<ul>
+  <li><b>Ảnh</b>: JPG/PNG, ≤ 30MB, tối thiểu 1080px chiều ngang.</li>
+  <li><b>Video</b>: MP4/MOV (H.264 + AAC), ≤ 4GB, tối thiểu 1080p. Reels tối đa 90s, <b>hiệu quả nhất 15–30s</b>, luôn gắn phụ đề.</li>
+  <li>Mỗi creative xuất <b>tối thiểu 2 phiên bản</b>: 9:16 (Stories/Reels) + 4:5/1:1 (Feed) — đừng để Meta tự crop.</li>
+</ul>
+
+<h3>Safe zone (vùng an toàn) theo từng ratio</h3>
+<p>Giao diện app che mất một phần creative tùy placement — mỗi ratio có vùng an toàn khác nhau. Đỏ = vùng dễ bị che/crop, không đặt text·logo·CTA.</p>
+<figure>
+<svg viewBox="0 0 700 262" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial">
+  <text x="350" y="20" text-anchor="middle" font-size="14" font-weight="700">So sánh vùng an toàn giữa các ratio</text>
+  <!-- 1:1 -->
+  <g>
+    <rect x="55" y="50" width="120" height="120" rx="6" fill="#eaf7e9" stroke="#42b72a" stroke-width="2"/>
+    <rect x="66" y="61" width="98" height="98" rx="4" fill="none" stroke="#42b72a" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="115" y="113" text-anchor="middle" font-size="11" fill="#2b7a1f" font-weight="700">AN TOÀN</text>
+    <text x="115" y="232" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1c1e21">1:1 — Feed</text>
+    <text x="115" y="250" text-anchor="middle" font-size="11" fill="#65676b">An toàn nhất, chừa lề ~5–10%</text>
+  </g>
+  <!-- 4:5 -->
+  <g>
+    <rect x="280" y="35" width="120" height="150" rx="6" fill="#fdeaee" stroke="#e41e3f" stroke-width="2"/>
+    <rect x="280" y="53" width="120" height="114" fill="#eaf7e9"/>
+    <line x1="280" y1="53" x2="400" y2="53" stroke="#42b72a" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <line x1="280" y1="167" x2="400" y2="167" stroke="#42b72a" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="340" y="113" text-anchor="middle" font-size="11" fill="#2b7a1f" font-weight="700">AN TOÀN</text>
+    <text x="340" y="46" text-anchor="middle" font-size="9" fill="#b3142f">crop 1:1</text>
+    <text x="340" y="179" text-anchor="middle" font-size="9" fill="#b3142f">crop 1:1</text>
+    <text x="340" y="232" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1c1e21">4:5 — Feed</text>
+    <text x="340" y="250" text-anchor="middle" font-size="11" fill="#65676b">Giữ nội dung trong vùng 1:1 giữa</text>
+  </g>
+  <!-- 9:16 -->
+  <g>
+    <rect x="513" y="30" width="104" height="185" rx="8" fill="#fdeaee" stroke="#e41e3f" stroke-width="2"/>
+    <rect x="513" y="56" width="93" height="94" fill="#eaf7e9"/>
+    <text x="559" y="100" text-anchor="middle" font-size="10.5" fill="#2b7a1f" font-weight="700">AN</text>
+    <text x="559" y="114" text-anchor="middle" font-size="10.5" fill="#2b7a1f" font-weight="700">TOÀN</text>
+    <text x="565" y="46" text-anchor="middle" font-size="9" fill="#b3142f">trên 250px</text>
+    <text x="565" y="186" text-anchor="middle" font-size="9" fill="#b3142f">dưới · CTA · nút</text>
+    <text x="565" y="232" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1c1e21">9:16 — Stories/Reels</text>
+    <text x="565" y="250" text-anchor="middle" font-size="11" fill="#65676b">Vùng giữa hẹp nhất</text>
+  </g>
+</svg>
+<figcaption>Hình 3 — 1:1 an toàn nhất · 4:5 dễ bị crop về 1:1 (chừa trên/dưới) · 9:16 vùng giữa hẹp nhất.</figcaption>
+</figure>
+
+<h4>Chi tiết từng ratio</h4>
+<table>
+<tr><th>Ratio</th><th>Placement</th><th>Vùng cần chừa</th></tr>
+<tr><td><b>1:1</b> (1080×1080)</td><td>Feed FB/IG</td><td>An toàn nhất. Chỉ chừa <b>lề ~5–10% (~60–110px)</b> mỗi cạnh; caption hiển thị ngoài ảnh</td></tr>
+<tr><td><b>4:5</b> (1080×1350)</td><td>Feed (video/ảnh dọc)</td><td>Có thể bị <b>crop về 1:1</b> → giữ logo/text trong vùng vuông giữa (chừa trên &amp; dưới mỗi bên ~135px)</td></tr>
+<tr><td><b>9:16</b> (1080×1920)</td><td>Stories</td><td>Trên ~250px, dưới ~350px</td></tr>
+<tr><td><b>9:16</b> (1080×1920)</td><td>Reels</td><td>Trên ~250px, dưới ~670px, phải ~115px (cột nút tương tác)</td></tr>
+<tr><td><b>16:9</b> (1920×1080)</td><td>In-stream video</td><td>Chừa lề ~10%; tránh chữ sát đáy (thanh điều khiển video)</td></tr>
+</table>
+
+<h4>Chi tiết Stories / Reels (9:16)</h4>
+<figure>
+<svg viewBox="0 0 700 330" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial">
+  <text x="350" y="20" text-anchor="middle" font-size="14" font-weight="700">Vùng bị UI che trên khung 9:16 (1080×1920)</text>
+  <!-- STORIES phone -->
+  <g>
+    <rect x="80" y="42" width="150" height="267" rx="14" fill="#fff" stroke="#1c1e21" stroke-width="2.5"/>
+    <rect x="84" y="46" width="142" height="36" rx="10" fill="#fdeaee"/>
+    <text x="155" y="68" text-anchor="middle" font-size="11" fill="#b3142f" font-weight="600">trên ~14% (250px)</text>
+    <rect x="84" y="84" width="142" height="169" fill="#eaf7e9"/>
+    <text x="155" y="155" text-anchor="middle" font-size="12" fill="#2b7a1f" font-weight="700">VÙNG AN TOÀN</text>
+    <text x="155" y="172" text-anchor="middle" font-size="10.5" fill="#2b7a1f">logo · text · giá · CTA</text>
+    <rect x="84" y="255" width="142" height="50" rx="10" fill="#fdeaee"/>
+    <text x="155" y="284" text-anchor="middle" font-size="11" fill="#b3142f" font-weight="600">dưới ~20% (350px)</text>
+    <text x="155" y="326" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1c1e21">STORIES</text>
+  </g>
+  <!-- REELS phone -->
+  <g>
+    <rect x="300" y="42" width="150" height="267" rx="14" fill="#fff" stroke="#1c1e21" stroke-width="2.5"/>
+    <rect x="304" y="46" width="142" height="36" rx="10" fill="#fdeaee"/>
+    <text x="375" y="68" text-anchor="middle" font-size="11" fill="#b3142f" font-weight="600">trên ~14% (250px)</text>
+    <rect x="304" y="84" width="125" height="131" fill="#eaf7e9"/>
+    <text x="364" y="140" text-anchor="middle" font-size="12" fill="#2b7a1f" font-weight="700">VÙNG</text>
+    <text x="364" y="156" text-anchor="middle" font-size="12" fill="#2b7a1f" font-weight="700">AN TOÀN</text>
+    <rect x="429" y="84" width="17" height="131" fill="#fdeaee"/>
+    <text x="437" y="160" text-anchor="middle" font-size="9" fill="#b3142f" transform="rotate(-90 437 160)">Like/Share ~115px</text>
+    <rect x="304" y="215" width="142" height="90" rx="10" fill="#fdeaee"/>
+    <text x="375" y="258" text-anchor="middle" font-size="11" fill="#b3142f" font-weight="600">dưới ~35% (670px)</text>
+    <text x="375" y="274" text-anchor="middle" font-size="10" fill="#b3142f">caption · CTA · nhạc</text>
+    <text x="375" y="326" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1c1e21">REELS</text>
+  </g>
+  <!-- legend -->
+  <g font-size="12.5" fill="#444">
+    <rect x="500" y="90" width="16" height="16" rx="4" fill="#fdeaee" stroke="#e41e3f"/>
+    <text x="524" y="103">Bị UI che — không đặt</text>
+    <text x="524" y="119">text / logo / CTA</text>
+    <rect x="500" y="140" width="16" height="16" rx="4" fill="#eaf7e9" stroke="#42b72a"/>
+    <text x="524" y="153">Vùng an toàn cho</text>
+    <text x="524" y="169">nội dung chính</text>
+    <text x="500" y="210" font-size="11.5" fill="#65676b">Luôn xem Preview từng</text>
+    <text x="500" y="226" font-size="11.5" fill="#65676b">placement trước khi publish.</text>
+  </g>
+</svg>
+<figcaption>Hình 4 — Safe zone 9:16: chừa trên ~250px, dưới 350–670px, mép phải ~115px (Reels).</figcaption>
+</figure>
+
+<h3>Từ ngữ bị cấm &amp; hạn chế</h3>
+<p>Meta quét <b>cả copy, text trên ảnh/video, headline lẫn landing page</b>. Dính từ cấm → reject; tái phạm nhiều → khóa tài khoản.</p>
+<table>
+<tr><th>Nhóm</th><th>Từ/cụm từ điển hình</th><th>Hệ quả</th></tr>
+<tr><td><b>Cam kết tuyệt đối</b></td><td>"cam kết 100%", "khỏi hẳn", "hiệu quả tức thì", "số 1", "tốt nhất" (không chứng minh)</td><td>Reject</td></tr>
+<tr><td><b>Y tế / bệnh lý</b></td><td>"chữa", "trị", "đặc trị", "khỏi bệnh", "thuốc" (cho TPCN), tên bệnh + cam kết (ung thư, tiểu đường…)</td><td>Reject, dễ khóa account</td></tr>
+<tr><td><b>Giảm cân / ngoại hình</b></td><td>"giảm X kg trong Y ngày", "đánh bay mỡ", "trắng cấp tốc", ảnh <b>trước/sau</b></td><td>Reject</td></tr>
+<tr><td><b>Thuộc tính cá nhân</b></td><td>"Bạn đang béo?", "Da bạn xấu?", "Bạn đang nợ nần?" — nhắm thẳng cân nặng, bệnh, tài chính, tôn giáo của người xem</td><td>Reject — vi phạm nặng</td></tr>
+<tr><td><b>Tài chính</b></td><td>"làm giàu nhanh", "lãi X%/ngày", "vay nóng", "không cần thế chấp"; crypto/cho vay cần giấy phép</td><td>Reject / xác minh</td></tr>
+<tr><td><b>Hàng cấm &amp; hạn chế</b></td><td>Thuốc lá, vape, vũ khí, cờ bạc, hàng nhái ("rep 1:1", "super fake")</td><td>Nguy cơ khóa vĩnh viễn</td></tr>
+<tr><td><b>Xe phân khối lớn / mô tô</b></td><td>Cổ vũ tốc độ &amp; lái nguy hiểm: "đua xe", "đua tốc độ", "tốc độ tối đa X km/h", "phóng nhanh", "bốc đầu", "wheelie", "drift"; lái không mũ bảo hiểm, đi 1 bánh trong creative</td><td>Reject (lái xe nguy hiểm)</td></tr>
+<tr><td><b>Xe không hợp lệ</b></td><td>"xe không giấy tờ", "xe lụi", "xe nhập lậu", "trốn thuế", "không cần bằng lái", "độ xe / độ pô / xe độ" (thay đổi kết cấu trái phép)</td><td>Reject, nguy cơ khóa account</td></tr>
+<tr><td><b>Giật gân / clickbait</b></td><td>"SỐC", "KINH HOÀNG", "bí mật bị che giấu"</td><td>Giảm phân phối / reject</td></tr>
+</table>
+<table>
+<tr><th>❌ Từ cấm</th><th>✅ Viết lại an toàn</th></tr>
+<tr><td>"Chữa khỏi viêm da"</td><td>"Hỗ trợ cải thiện tình trạng da"</td></tr>
+<tr><td>"Giảm 5kg trong 1 tuần"</td><td>"Hỗ trợ kiểm soát cân nặng, lấy lại vóc dáng"</td></tr>
+<tr><td>"Bạn đang béo phì?"</td><td>"Giải pháp cho người muốn vóc dáng gọn gàng" (nói về giải pháp, không nói về "bạn")</td></tr>
+<tr><td>"Thuốc giảm cân" (TPCN)</td><td>"Viên uống hỗ trợ", "sản phẩm"</td></tr>
+<tr><td>"Số 1 Việt Nam"</td><td>"Được 50.000+ khách hàng tin dùng" (số liệu thật)</td></tr>
+<tr><td>"PKL tốc độ 300km/h, bốc đầu cực đã"</td><td>"Mô tô phân khối lớn — thiết kế mạnh mẽ, vận hành đầm chắc" (người mẫu đội mũ bảo hiểm)</td></tr>
+<tr><td>"Xe không giấy tờ, không cần bằng"</td><td>"Xe chính hãng, đầy đủ giấy tờ, hỗ trợ đăng ký"</td></tr>
+</table>
+<div class="note danger"><b>⛔ Đừng "lách luật"</b> Viết sai chính tả, chèn ký tự ("ch.ữ.a kh.ỏ.i") không qua mặt được AI của Meta — hành vi cố tình lách bị đánh giá nặng hơn: nguy cơ khóa cả tài khoản chứ không chỉ reject một ad.</div>
+
+<!-- ====== 10 ====== -->
+<h2 id="s8"><span class="num">8</span> Quy trình launch chiến dịch</h2>
+<ol>
+  <li><b>Campaign</b> — chọn Objective, đặt tên <code>Sales_KemDuong_0612</code>, bật/tắt CBO.</li>
+  <li><b>Ad Set</b> — chọn conversion event (Purchase), ngân sách, đối tượng, placement <b>Advantage+ (Automatic)</b>.</li>
+  <li><b>Ad</b> — chọn Page+IG, upload creative, copy + headline + CTA, link đích kèm UTM.</li>
+  <li><b>Review &amp; Publish</b> — xem preview mọi placement → publish → chờ duyệt.</li>
+</ol>
+<div class="note tip"><b>🧪 Cấu trúc test cho người mới</b> 1 Campaign → 1–3 Ad Set (khác đối tượng) → mỗi Ad Set 2–3 Ad (khác creative) ≈ 6 mẫu để Meta chọn.</div>
+
+<!-- ====== 13 ====== -->
+<h2 id="s9"><span class="num">9</span> Xử lý sự cố thường gặp</h2>
+<table>
+<tr><th>Vấn đề</th><th>Nguyên nhân</th><th>Cách xử lý</th></tr>
+<tr><td>Ad bị từ chối</td><td>Vi phạm chính sách, text quá đà</td><td>Sửa creative/copy, Request Review</td></tr>
+<tr><td>Tài khoản bị khóa/hạn chế</td><td>Hoạt động bất thường, thanh toán lỗi</td><td>Account Quality → kháng nghị, xác minh</td></tr>
+<tr><td>Không tiêu được tiền</td><td>Đối tượng nhỏ, bid thấp, chờ duyệt</td><td>Mở rộng target, tăng ngân sách</td></tr>
+<tr><td>CPM tăng đột biến</td><td>Cạnh tranh mùa vụ, frequency cao</td><td>Làm mới creative, đổi đối tượng</td></tr>
+<tr><td>Pixel không nhận event</td><td>Cài sai, bị chặn cookie</td><td>Pixel Helper kiểm tra, bật CAPI</td></tr>
+<tr><td>Learning Limited</td><td>Không đủ 50 sự kiện/tuần</td><td>Gộp ad set, tăng ngân sách</td></tr>
+</table>
+<div class="note danger"><b>⛔ Chính sách dễ bị reject/khóa</b> Cam kết tuyệt đối ("khỏi 100%"), so sánh trước/sau gây sốc, nhắm thuộc tính cá nhân ("Bạn đang béo phì?"), vi phạm bản quyền hình/nhạc. Danh sách từ cấm chi tiết &amp; cách viết thay thế: xem <a href="#s7">mục 7 — Creative</a>.</div>
+
+</div><!-- /content -->
+
+<footer>
+  Tài liệu nội bộ — chỉnh sửa &amp; bổ sung theo ngành hàng cụ thể của bạn · Hướng dẫn Facebook Ads A→Z · 2026
+</footer>
+</div><!-- /wrap -->
+</body>
+</html>
